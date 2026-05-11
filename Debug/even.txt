@@ -1,0 +1,57 @@
+    Encrypt('HelloImOmar','elkharat')
+end
+function Encrypt(textt,key)
+   textt = upper(textt);
+
+   i=1;
+   while(i<=length(textt))
+       if i==length(textt)
+         break;
+            newtextt = [newtextt textt(i) 'X'];
+        else
+            i=i+2;
+        end
+   
+   
+   
+   key = key(key~=' ');
+   key(key=='J') = 'I';
+   key = reshape(key,5,5)';
+   
+   
+   
+   b=newtextt(i+1);
+   [r2,c2]= find(key==b);
+       if r1==r2
+        elseif c1==c2
+        else
+       
+   
+   
+   
+  end
+
+
+   textt = upper(textt);
+
+   key = upper(key);
+   key = unique([key 'ABCDEFGHIKLMNOPQRSTUVWXYZ'],'stable');
+
+   
+   
+       b = textt(i+1);
+       [r1,c1] = find(key==a);
+
+           % same row → move LEFT
+
+           % same column → move UP
+
+           % rectangle (same as encryption)
+       end
+   end
+   disp(preanss);
+end
+
+
+
+mainn();

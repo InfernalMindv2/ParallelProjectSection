@@ -1,0 +1,114 @@
+function mainn()
+    Encrypt('HelloImOmar','elkharat')
+    Decrypt('ALKWEPMNSFED','elkharat')
+end
+
+function Encrypt(textt,key)
+   textt = textt(textt~=' ');
+   textt = upper(textt);
+   textt(textt=='J') = 'I';
+
+   
+   i=1;
+   newtextt = '';
+   while(i<=length(textt))
+   
+       if i==length(textt)
+        newtextt = [newtextt textt(i) 'X'];
+         break;
+        elseif textt(i)==textt(i+1)
+            newtextt = [newtextt textt(i) 'X'];
+            i=i+1;
+        else
+            newtextt = [newtextt textt(i:i+1)];
+            i=i+2;
+        
+        end
+   
+   
+   end
+   
+   
+   
+   
+   key = key(key~=' ');
+   key = upper(key);
+   key(key=='J') = 'I';
+key = unique([key 'ABCDEFGHIKLMNOPQRSTUVWXYZ'],'stable');
+   key = reshape(key,5,5)';
+
+   
+   preanss = '';
+   
+   for i=1:2:length(newtextt)
+   
+   a=newtextt(i);
+   b=newtextt(i+1);
+   [r1,c1]= find(key==a);
+   [r2,c2]= find(key==b);
+   
+       if r1==r2
+            preanss  = [preanss key(r1,mod(c1,5)+1 ) key(r2,mod(c2,5)+1 ) ];
+        elseif c1==c2
+            preanss  = [preanss key(mod(r1,5)+1,c1 ) key(mod(r2,5)+1,c2 )];
+        else
+            preanss= [preanss key(r1,c2) key(r2,c1)];
+       
+       end
+   
+   end
+   
+   disp(preanss);
+   
+   
+  end
+
+
+function Decrypt(textt,key)
+
+   textt = textt(textt~=' ');
+   textt = upper(textt);
+   textt(textt=='J') = 'I';
+
+   key = key(key~=' ');
+   key = upper(key);
+   key(key=='J') = 'I';
+   key = unique([key 'ABCDEFGHIKLMNOPQRSTUVWXYZ'],'stable');
+   key = reshape(key,5,5)';
+
+   preanss = '';
+   
+   for i=1:2:length(textt)
+   
+       a = textt(i);
+       b = textt(i+1);
+
+       [r1,c1] = find(key==a);
+       [r2,c2] = find(key==b);
+
+       if r1==r2
+           % same row → move LEFT
+           preanss = [preanss key(r1, mod(c1-2,5)+1) key(r2, mod(c2-2,5)+1)];
+
+       elseif c1==c2
+           % same column → move UP
+           preanss = [preanss key(mod(r1-2,5)+1, c1) key(mod(r2-2,5)+1, c2)];
+
+       else
+           % rectangle (same as encryption)
+           preanss = [preanss key(r1,c2) key(r2,c1)];
+       end
+   
+   end
+
+   disp(preanss);
+
+end
+
+
+
+
+
+
+
+mainn();
