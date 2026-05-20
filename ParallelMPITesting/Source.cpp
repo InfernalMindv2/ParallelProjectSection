@@ -35,6 +35,7 @@ Rank 4 : Matrix 50x50 addition
 .....
 each process will send back its own data to master !
 
+
 */
 void Task1SendandRec()
 {
